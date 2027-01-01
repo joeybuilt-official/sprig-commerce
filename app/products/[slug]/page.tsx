@@ -1,9 +1,12 @@
 import { notFound } from "next/navigation";
-import { products, formatPrice, perServingPrice, brand } from "@/lib/data";
+import { getProduct, getProducts, formatPrice, perServingPrice, brand } from "@/lib/data";
 import { AddToCartButton } from "@/components/AddToCartButton";
 import Link from "next/link";
 
-export function generateStaticParams() {
+export const dynamic = "force-dynamic";
+
+export async function generateStaticParams() {
+  const products = await getProducts();
   return products.map((p) => ({ slug: p.slug }));
 }
 
@@ -13,7 +16,7 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = products.find((p) => p.slug === slug);
+  const product = await getProduct(slug);
   if (!product) return notFound();
 
   return (
@@ -65,7 +68,7 @@ export default async function ProductPage({
             </ul>
           </div>
 
-          {product.ingredients && (
+          {product.ingredients && product.ingredients.length > 0 && (
             <div className="mb-8">
               <h2 className="mb-2 font-heading text-lg font-medium text-stone-900">Key Ingredients</h2>
               <div className="flex flex-wrap gap-2">
@@ -82,7 +85,7 @@ export default async function ProductPage({
 
           <div className="mt-6 mb-6 rounded-lg border border-stone-200 p-4">
             <p className="mb-2 text-xs font-medium text-stone-500 uppercase tracking-wide">Important</p>
-            <p className="mb-2 text-xs text-stone-600">{brand.pregnancyWarning}</p>
+            <p className="mb-2 text-xs text-stone-600">{product.pregnancyWarning}</p>
             <p className="text-xs text-stone-500">{brand.dsheaDisclaimer}</p>
           </div>
         </div>

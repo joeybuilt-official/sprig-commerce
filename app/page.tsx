@@ -1,7 +1,11 @@
 import { ProductCard } from "@/components/ProductCard";
-import { brand, products } from "@/lib/data";
+import { brand, getProducts } from "@/lib/data";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const products = await getProducts();
+
   return (
     <div className="min-h-screen">
       <section className="relative overflow-hidden" style={{ backgroundColor: "#F3E9DC" }}>

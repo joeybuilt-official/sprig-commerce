@@ -1,3 +1,5 @@
+import { createClient } from "@supabase/supabase-js";
+
 export type Product = {
   slug: string;
   customerName: string;
@@ -13,8 +15,10 @@ export type Product = {
   shortDescription: string;
   pregnancyWarning: string;
   ingredients?: string[];
+  images?: string[];
 };
 
+// Brand config is still hardcoded for Nava Bloom until the shops table drives the storefront theme.
 export const brand = {
   name: "Nava Bloom",
   slug: "nava-bloom",
@@ -28,7 +32,16 @@ export const brand = {
   secondaryColor: "#F3E9DC",
 };
 
-export const products: Product[] = [
+function getSupabase() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !anonKey) return null;
+  return createClient(url, anonKey);
+}
+
+// Fallback catalog used when Supabase is not configured or unreachable.
+// This keeps the storefront rendering during local development before the database is up.
+const fallbackProducts: Product[] = [
   {
     slug: "harmony",
     customerName: "Harmony",
@@ -78,48 +91,114 @@ export const products: Product[] = [
     description:
       "Feminine Vitality blends traditional women's wellness herbs to support energy, mood, and overall feminine balance.",
     pregnancyWarning: brand.pregnancyWarning,
-    ingredients: ["Damiana", "Shatavari", "Wild Yam", "Ginger"],
+    ingredients: ["Shatavari", "Dong Quai", "Licorice Root", "Burdock Root"],
   },
   {
     slug: "radiant-woman",
     customerName: "Radiant Woman",
     supplierName: "Daily Diva For Women",
     supplierSlug: "daily-diva-for-women",
-    sku: "714938000529-01",
-    retailPrice: 2900,
-    subscriptionPrice: 2465,
+    sku: "2719-DDFW",
+    retailPrice: 2700,
+    subscriptionPrice: 2295,
     servingSize: "2 capsules",
     servingsPerContainer: 30,
     category: "Daily Wellness",
-    shortDescription: "Whole-body daily support for the modern woman.",
+    shortDescription: "Daily herbal nourishment for energy and healthy appearance.",
     description:
-      "Radiant Woman delivers a thoughtful combination of botanicals and micronutrients chosen to support daily vitality, skin health, and inner balance.",
+      "Radiant Woman is a daily multi-herbal formula crafted to support energy, healthy skin, hair, and overall well-being from the inside out.",
     pregnancyWarning: brand.pregnancyWarning,
-    ingredients: ["Horsetail", "Nettle Leaf", "Burdock Root", "Zinc"],
+    ingredients: ["Nettle Leaf", "Alfalfa", "Burdock Root", "Red Clover"],
   },
   {
     slug: "calm-and-clear",
     customerName: "Calm & Clear",
     supplierName: "NaturALL Calm",
     supplierSlug: "naturall-calm",
-    sku: "714938000406",
-    retailPrice: 2500,
-    subscriptionPrice: 2125,
+    sku: "2728-NAC",
+    retailPrice: 2800,
+    subscriptionPrice: 2380,
     servingSize: "2 capsules",
     servingsPerContainer: 30,
     category: "Stress & Mood",
-    shortDescription: "Botanical calm for busy days and restless nights.",
+    shortDescription: "Herbal calm for busy days and restless nights.",
     description:
-      "Calm & Clear is a gentle blend of calming herbs crafted to help ease daily stress and support a centered, clear-headed state.",
+      "Calm & Clear combines soothing botanicals traditionally used to promote a balanced mood and restful ease, without next-day grogginess.",
     pregnancyWarning: brand.pregnancyWarning,
-    ingredients: ["Passionflower", "Lemon Balm", "California Poppy", "Magnesium"],
+    ingredients: ["Passionflower", "Lemon Balm", "Chamomile", "Skullcap"],
   },
 ];
+
+function mapRow(row: any): Product {
+  const supplier = row.supplier_products?.[0];
+  const variant = row.product_variants?.find((v: any) => v.is_default) ?? row.product_variants?.[0];
+  return {
+    slug: row.slug,
+    customerName: row.customer_name,
+    supplierName: supplier?.supplier_name ?? row.customer_name,
+    supplierSlug: supplier?.supplier_sku ?? row.slug,
+    sku: variant?.sku ?? row.slug,
+    retailPrice: variant?.price_cents ?? 0,
+    subscriptionPrice: variant?.subscription_price_cents ?? variant?.price_cents ?? 0,
+    servingSize: row.serving_size ?? "2 capsules",
+    servingsPerContainer: row.servings_per_container ?? 30,
+    category: row.category ?? "Wellness",
+    description: row.customer_description ?? "",
+    shortDescription: row.customer_description ? row.customer_description.split(".")[0] + "." : "",
+    pregnancyWarning: row.pregnancy_warning ?? brand.pregnancyWarning,
+    ingredients: row.metadata?.ingredients ?? [],
+    images: row.images ?? [],
+  };
+}
+
+export async function getProducts(): Promise<Product[]> {
+  const supabase = getSupabase();
+  if (!supabase) {
+    return fallbackProducts;
+  }
+  const { data, error } = await supabase
+    .from("products")
+    .select(`
+      *,
+      product_variants(*),
+      supplier_products(*, suppliers(name))
+    `)
+    .eq("status", "active")
+    .eq("shop_id", "22222222-2222-2222-2222-222222222222");
+  if (error || !data || data.length === 0) {
+    console.warn("Supabase products fetch failed or empty, using fallback catalog:", error?.message);
+    return fallbackProducts;
+  }
+  return data.map(mapRow);
+}
+
+export async function getProduct(slug: string): Promise<Product | null> {
+  const supabase = getSupabase();
+  if (!supabase) {
+    return fallbackProducts.find((p) => p.slug === slug) ?? null;
+  }
+  const { data, error } = await supabase
+    .from("products")
+    .select(`
+      *,
+      product_variants(*),
+      supplier_products(*, suppliers(name))
+    `)
+    .eq("slug", slug)
+    .eq("shop_id", "22222222-2222-2222-2222-222222222222")
+    .single();
+  if (error || !data) {
+    console.warn("Supabase product fetch failed, using fallback:", error?.message);
+    return fallbackProducts.find((p) => p.slug === slug) ?? null;
+  }
+  return mapRow(data);
+}
 
 export function formatPrice(cents: number): string {
   return `$${(cents / 100).toFixed(2)}`;
 }
 
 export function perServingPrice(cents: number, servings: number): string {
-  return `$${(cents / 100 / servings).toFixed(2)}`;
+  if (!servings) return formatPrice(cents);
+  return `$${(cents / servings / 100).toFixed(2)}`;
 }

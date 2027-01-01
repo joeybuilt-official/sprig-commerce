@@ -7,9 +7,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "supabase:start": "docker compose -f docker-compose.supabase.yml up -d",
+    "supabase:stop": "docker compose -f docker-compose.supabase.yml down",
+    "supabase:reset": "docker compose -f docker-compose.supabase.yml down -v"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "next": "16.5.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
