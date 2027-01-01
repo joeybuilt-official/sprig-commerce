@@ -36,10 +36,10 @@ export default async function ProductPage({
           </h1>
           <p className="mb-6 text-stone-700">{product.description}</p>
 
-          <div className="mb-6 flex items-baseline gap-4">
+          <div className="mb-6">
             <span className="text-3xl font-semibold text-stone-900">{formatPrice(product.retailPrice)}</span>
-            <span className="text-sm text-stone-500">
-              {perServingPrice(product.retailPrice, product.servingsPerContainer)} per serving
+            <span className="ml-2 text-sm text-stone-500">
+              {perServingPrice(product.retailPrice, product.servingsPerContainer)}  / serving
             </span>
           </div>
 
@@ -76,7 +76,7 @@ export default async function ProductPage({
 
           <AddToCartButton product={product} />
 
-          <div className="mt-6 rounded-lg border border-stone-200 p-4">
+          <div className="mt-6 mb-6 rounded-lg border border-stone-200 p-4">
             <p className="mb-2 text-xs font-medium text-stone-500 uppercase tracking-wide">Important</p>
             <p className="mb-2 text-xs text-stone-600">{brand.pregnancyWarning}</p>
             <p className="text-xs text-stone-500">{brand.dsheaDisclaimer}</p>
