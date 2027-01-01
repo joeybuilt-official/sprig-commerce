@@ -20,6 +20,9 @@ services:
     restart: unless-stopped
     ports:
       - ${POSTGRES_PORT:-54322}:5432
+    networks:
+      default:
+      joeybuilt-net:
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
     volumes:
@@ -42,6 +45,9 @@ services:
     container_name: sprig-supabase-rest
     image: postgrest/postgrest:v14.18
     restart: unless-stopped
+    networks:
+      default:
+      joeybuilt-net:
     depends_on:
       db:
         condition: service_healthy
@@ -63,6 +69,9 @@ services:
     container_name: sprig-supabase-auth
     image: supabase/gotrue:v2.200.0
     restart: unless-stopped
+    networks:
+      default:
+      joeybuilt-net:
     depends_on:
       db:
         condition: service_healthy
@@ -94,6 +103,9 @@ services:
     container_name: sprig-supabase-meta
     image: supabase/postgres-meta:v1.1.1
     restart: unless-stopped
+    networks:
+      default:
+      joeybuilt-net:
     depends_on:
       db:
         condition: service_healthy
@@ -117,6 +129,11 @@ services:
     restart: unless-stopped
     ports:
       - ${KONG_HTTP_PORT:-54321}:8000
+    networks:
+      default:
+      joeybuilt-net:
+        aliases:
+          - sprig-supabase-kong
     environment:
       KONG_DATABASE: "off"
       KONG_DECLARATIVE_CONFIG: /kong/declarative/kong.yml
@@ -135,6 +152,9 @@ services:
     restart: unless-stopped
     ports:
       - ${STUDIO_PORT:-54323}:3000
+    networks:
+      default:
+      joeybuilt-net:
     environment:
       HOSTNAME: "0.0.0.0"
       STUDIO_PG_META_URL: http://meta:8080
@@ -165,3 +185,8 @@ services:
 
 volumes:
   sprig-supabase-db:
+
+networks:
+  joeybuilt-net:
+    external: true
+    name: joeybuilt-net
