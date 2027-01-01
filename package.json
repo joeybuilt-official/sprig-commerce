@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test": "node --test tests/",
     "supabase:start": "docker compose -f docker-compose.supabase.yml up -d",
     "supabase:stop": "docker compose -f docker-compose.supabase.yml down",
     "supabase:reset": "docker compose -f docker-compose.supabase.yml down -v"
