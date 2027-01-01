@@ -304,4 +304,28 @@ INSERT INTO public.email_templates (
   true
 );
 
+-- Organization-level provider configs (placeholder / test values).
+-- Activate and replace with real Stripe + Resend credentials before enabling checkout.
+INSERT INTO public.organization_provider_configs (organization_id, provider, environment, label, config, is_active)
+VALUES (
+  '11111111-1111-1111-1111-111111111111',
+  'stripe',
+  'test',
+  'default',
+  '{"secret_key":"sk_test_...","publishable_key":"pk_test_...","webhook_secret":"whsec_..."}'::jsonb,
+  false
+)
+ON CONFLICT (organization_id, provider, environment, label) DO NOTHING;
+
+INSERT INTO public.organization_provider_configs (organization_id, provider, environment, label, config, is_active)
+VALUES (
+  '11111111-1111-1111-1111-111111111111',
+  'resend',
+  'test',
+  'default',
+  '{"api_key":"re_...","from_email":"hello@navabloom.com","from_name":"Nava Bloom"}'::jsonb,
+  false
+)
+ON CONFLICT (organization_id, provider, environment, label) DO NOTHING;
+
 COMMIT;
