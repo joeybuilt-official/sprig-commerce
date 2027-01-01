@@ -59,25 +59,3 @@ CREATE POLICY organization_provider_configs_org_read
       WHERE owner_user_id = auth.uid()
     )
   );
-
-INSERT INTO public.organization_provider_configs (organization_id, provider, environment, label, config, is_active)
-VALUES (
-  '11111111-1111-1111-1111-111111111111',
-  'stripe',
-  'test',
-  'default',
-  '{"secret_key":"sk_test_...","publishable_key":"pk_test_...","webhook_secret":"whsec_..."}'::jsonb,
-  false
-)
-ON CONFLICT (organization_id, provider, environment, label) DO NOTHING;
-
-INSERT INTO public.organization_provider_configs (organization_id, provider, environment, label, config, is_active)
-VALUES (
-  '11111111-1111-1111-1111-111111111111',
-  'resend',
-  'test',
-  'default',
-  '{"api_key":"re_...","from_email":"hello@navabloom.com","from_name":"Nava Bloom"}'::jsonb,
-  false
-)
-ON CONFLICT (organization_id, provider, environment, label) DO NOTHING;
