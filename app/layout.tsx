@@ -7,12 +7,15 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Nava Bloom | Everyday Herbal for Women's Hormonal Health",
   description:
-    "Clean, botanical supplements for hormonal balance, daily wellness, and calm.",
+    "Traditional whole-herb formulas for women navigating perimenopause, cycle changes, stress, and daily wellness. Clear labels, honest pricing, no cure claims.",
   icons: {
     icon: "/images/favicon.svg",
   },
   openGraph: {
     images: ["/images/og-image.png"],
+    title: "Nava Bloom | Everyday Herbal for Women's Hormonal Health",
+    description:
+      "Traditional whole-herb formulas for women navigating perimenopause, cycle changes, stress, and daily wellness.",
   },
 };
 

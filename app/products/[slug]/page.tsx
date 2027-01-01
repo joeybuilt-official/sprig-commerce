@@ -46,16 +46,24 @@ export default async function ProductPage({
           <div className="mb-6">
             <span className="text-3xl font-semibold text-stone-900">{formatPrice(product.retailPrice)}</span>
             <span className="ml-2 text-sm text-stone-500">
-              {perServingPrice(product.retailPrice, product.servingsPerContainer)}  / serving
+              {perServingPrice(product.retailPrice, product.servingsPerContainer)} / serving
             </span>
           </div>
 
           <div className="mb-6 rounded-lg p-4" style={{ backgroundColor: "#F3E9DC" }}>
-            <p className="text-sm font-medium text-stone-900">
-              Subscribe & Save 15%
-            </p>
+            <p className="text-sm font-medium text-stone-900">Subscribe &amp; Save 15%</p>
             <p className="text-sm text-stone-700">
               {formatPrice(product.subscriptionPrice)} every 90 days. Pause, skip, or cancel anytime.
+            </p>
+          </div>
+
+          <AddToCartButton product={product} />
+
+          <div className="mb-8 mt-8">
+            <h2 className="mb-2 font-heading text-lg font-medium text-stone-900">How to use</h2>
+            <p className="text-sm leading-relaxed text-stone-700">
+              Take two capsules daily with water, ideally with a meal. Give it 30 days of consistent use.
+              Do not exceed the recommended serving.
             </p>
           </div>
 
@@ -81,13 +89,17 @@ export default async function ProductPage({
             </div>
           )}
 
-          <AddToCartButton product={product} />
-
-          <div className="mt-6 mb-6 rounded-lg border border-stone-200 p-4">
-            <p className="mb-2 text-xs font-medium text-stone-500 uppercase tracking-wide">Important</p>
+          <div className="mb-6 rounded-lg border border-stone-200 p-4">
+            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-stone-500">Important</p>
             <p className="mb-2 text-xs text-stone-600">{product.pregnancyWarning}</p>
             <p className="text-xs text-stone-500">{brand.dsheaDisclaimer}</p>
           </div>
+
+          <p className="text-xs text-stone-500">
+            Questions about this formula? Read the{" "}
+            <Link href="/faq" className="underline">FAQ</Link> or{" "}
+            <Link href="/contact" className="underline">contact us</Link>.
+          </p>
         </div>
       </div>
     </div>
