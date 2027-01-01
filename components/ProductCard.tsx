@@ -9,7 +9,7 @@ export function ProductCard({ product }: { product: Product }) {
     >
       <div className="aspect-square bg-stone-100 relative overflow-hidden">
         <img
-          src={`/sprig-commerce/images/${product.slug === 'calm-and-clear' ? 'calm-clear' : product.slug}.png`}
+          src={`/images/${product.slug === 'calm-and-clear' ? 'calm-clear' : product.slug}.png`}
           alt={product.customerName}
           className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
         />

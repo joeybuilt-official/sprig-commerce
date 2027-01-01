@@ -25,7 +25,7 @@ export default async function ProductPage({
       <div className="grid gap-12 lg:grid-cols-2">
         <div className="aspect-square overflow-hidden rounded-2xl bg-stone-100">
           <img
-            src={`/sprig-commerce/images/${product.slug === 'calm-and-clear' ? 'calm-clear' : product.slug}.png`}
+            src={`/images/${product.slug === 'calm-and-clear' ? 'calm-clear' : product.slug}.png`}
             alt={product.customerName}
             className="h-full w-full object-cover"
           />

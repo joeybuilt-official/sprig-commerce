@@ -9,10 +9,10 @@ export const metadata: Metadata = {
   description:
     "Clean, botanical supplements for hormonal balance, daily wellness, and calm.",
   icons: {
-    icon: "/sprig-commerce/images/favicon.svg",
+    icon: "/images/favicon.svg",
   },
   openGraph: {
-    images: ["/sprig-commerce/images/og-image.png"],
+    images: ["/images/og-image.png"],
   },
 };
 

@@ -7,7 +7,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden" style={{ backgroundColor: "#F3E9DC" }}>
         <div className="absolute inset-0 opacity-30">
           <img
-            src="/sprig-commerce/images/hero.png"
+            src="/images/hero.png"
             alt="Nava Bloom botanicals"
             className="h-full w-full object-cover"
           />
