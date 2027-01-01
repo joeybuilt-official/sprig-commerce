@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nava Bloom — Herbal Support for Hormonal Balance</title>
+  <meta name="description" content="Natural herbal support for women navigating hormonal transitions. Made with clean, traditional whole-herb formulas." />
+  <style>
+    :root {
+      --sage: #4A6741;
+      --sage-dark: #3a5233;
+      --cream: #F3E9DC;
+      --cream-dark: #e8dcc8;
+      --charcoal: #1a1a1a;
+      --muted: #6b6b6b;
+      --white: #ffffff;
+      --accent: #c77d4a;
+      --border: rgba(74, 103, 65, 0.15);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--charcoal);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+    h1, h2, h3, h4 { font-family: Georgia, 'Times New Roman', serif; margin: 0 0 1rem; line-height: 1.2; }
+    a { color: var(--sage); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--sage); color: var(--white); padding: 0.9rem 1.6rem;
+      border-radius: 999px; text-decoration: none; font-weight: 600; border: 0;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .btn:hover { background: var(--sage-dark); }
+    .btn-secondary {
+      background: transparent; color: var(--sage); border: 2px solid var(--sage);
+    }
+    .btn-secondary:hover { background: var(--sage); color: var(--white); }
+    .pill {
+      display: inline-block; background: var(--sage); color: var(--white);
+      padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.8rem;
+      font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    header {
+      background: var(--cream); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+    }
+    header .container { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-family: Georgia, serif; font-size: 1.6rem; font-weight: 700; color: var(--sage); text-decoration: none; }
+    .hero {
+      background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+      padding: 5rem 0 4rem;
+      text-align: center;
+    }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); max-width: 900px; margin: 0 auto 1.5rem; }
+    .hero p { font-size: 1.25rem; color: var(--muted); max-width: 650px; margin: 0 auto 2rem; }
+    .hero .cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .notice {
+      background: var(--white); border: 1px solid var(--border); border-radius: 1rem;
+      padding: 1.25rem; margin: 3rem auto 0; max-width: 700px; text-align: left;
+    }
+    .notice p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+    .products { padding: 5rem 0; }
+    .products h2 { text-align: center; font-size: 2.4rem; margin-bottom: 3rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--white); border-radius: 1rem; border: 1px solid var(--border);
+      padding: 1.75rem; display: flex; flex-direction: column; transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .card:hover { box-shadow: 0 12px 32px rgba(74,103,65,0.12); transform: translateY(-4px); }
+    .card .pill { align-self: flex-start; margin-bottom: 1rem; }
+    .card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .card .tagline { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; flex-grow: 1; }
+    .card .price { font-size: 1.5rem; font-weight: 700; color: var(--sage); margin-bottom: 0.25rem; }
+    .card .sub { color: var(--accent); font-size: 0.9rem; font-weight: 600; margin-bottom: 1.25rem; }
+    .card .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.25rem; }
+    .card .btn { width: 100%; }
+    .about { background: var(--white); padding: 5rem 0; }
+    .about .container { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .about h2 { font-size: 2.2rem; }
+    .about p { color: var(--muted); font-size: 1.05rem; }
+    .waitlist { padding: 5rem 0; text-align: center; }
+    .waitlist h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+    .waitlist p { color: var(--muted); max-width: 600px; margin: 0 auto 1.5rem; }
+    form { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; max-width: 500px; margin: 0 auto; }
+    input[type="email"] {
+      flex: 1; min-width: 240px; padding: 0.9rem 1.2rem; border: 1px solid var(--border);
+      border-radius: 999px; font-size: 1rem; outline: none;
+    }
+    input[type="email"]:focus { border-color: var(--sage); }
+    footer {
+      background: var(--charcoal); color: rgba(255,255,255,0.65); padding: 3rem 0 2rem;
+      font-size: 0.9rem;
+    }
+    footer .container { display: flex; flex-direction: column; gap: 1.5rem; }
+    footer .disclaimer { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; font-size: 0.8rem; }
+    @media (max-width: 768px) {
+      .about .container { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="/" class="logo">Nava Bloom</a>
+      <nav>
+        <a href="#products" class="btn btn-secondary" style="padding: 0.55rem 1.2rem; font-size: 0.9rem;">Shop</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="pill">Herbal Hormonal Support</span>
+      <h1>Natural support for hormonal balance through every season.</h1>
+      <p>Traditional whole-herb formulas for women navigating perimenopause, cycle changes, stress, and daily wellness.</p>
+      <div class="cta">
+        <a href="#products" class="btn">Explore Products</a>
+        <a href="#waitlist" class="btn btn-secondary">Join the Waitlist</a>
+      </div>
+      <div class="notice">
+        <p><strong>Launching soon.</strong> Checkout and subscriptions are coming online in the next few days. Join the waitlist to be first in line.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="products" id="products">
+    <div class="container">
+      <h2>The Nava Bloom Line</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="pill">Gateway</span>
+          <h3>Harmony</h3>
+          <p class="tagline">Herbal support for a smooth hormonal transition through perimenopause and menopause.</p>
+          <div class="price">$28.00</div>
+          <div class="sub">$23.80 with subscription (15% off)</div>
+          <div class="meta">30 servings · 2 capsules daily</div>
+          <a class="btn" href="#waitlist">Notify Me</a>
+        </div>
+        <div class="card">
+          <span class="pill">Daily Balance</span>
+          <h3>Daily Balance</h3>
+          <p class="tagline">Daily botanical support for hormonal equilibrium and cycle comfort.</p>
+          <div class="price">$28.00</div>
+          <div class="sub">$23.80 with subscription</div>
+          <div class="meta">30 servings · 2 capsules daily</div>
+          <a class="btn" href="#waitlist">Notify Me</a>
+        </div>
+        <div class="card">
+          <span class="pill">Vitality</span>
+          <h3>Feminine Vitality</h3>
+          <p class="tagline">Botanical support for feminine energy, vitality, and overall wellness.</p>
+          <div class="price">$27.00</div>
+          <div class="sub">$22.95 with subscription</div>
+          <div class="meta">30 servings · 2 capsules daily</div>
+          <a class="btn" href="#waitlist">Notify Me</a>
+        </div>
+        <div class="card">
+          <span class="pill">Daily Wellness</span>
+          <h3>Radiant Woman</h3>
+          <p class="tagline">Daily herbal nourishment for energy, healthy appearance, and well-being.</p>
+          <div class="price">$29.00</div>
+          <div class="sub">$24.65 with subscription</div>
+          <div class="meta">30 servings · 2 capsules daily</div>
+          <a class="btn" href="#waitlist">Notify Me</a>
+        </div>
+        <div class="card">
+          <span class="pill">Calm</span>
+          <h3>Calm &amp; Clear</h3>
+          <p class="tagline">Herbal calm for busy, hormonal days. Promotes steadiness and a balanced mood.</p>
+          <div class="price">$25.00</div>
+          <div class="sub">$21.25 with subscription</div>
+          <div class="meta">30 servings · 2 capsules daily</div>
+          <a class="btn" href="#waitlist">Notify Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="container">
+      <div>
+        <h2>Why Nava Bloom?</h2>
+        <p>We started Nava Bloom because most hormonal health products either overpromise or hide behind confusing labels. We chose simple, traditional whole-herb formulas and paired them with clear, honest guidance.</p>
+        <p>Every batch is sourced through our trusted herbal supplier, made in the USA, and formulated without fillers or artificial junk.</p>
+      </div>
+      <div style="background: var(--cream); border-radius: 1rem; padding: 2rem; border: 1px solid var(--border);">
+        <h4 style="font-family: Georgia, serif; margin-bottom: 1rem;">What to expect</h4>
+        <ul style="padding-left: 1.2rem; color: var(--muted);">
+          <li>Clean, transparent ingredient lists</li>
+          <li>90-day subscription option with easy pause or skip</li>
+          <li>Structure/function claims only — no cure promises</li>
+          <li>Shipped from Utah herbal supplier to your door</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="waitlist" id="waitlist">
+    <div class="container">
+      <h2>Be first to shop Nava Bloom</h2>
+      <p>Join the waitlist and get early access + a first-order discount when checkout goes live.</p>
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="email" name="email" placeholder="Enter your email" required />
+        <button type="submit" class="btn">Join Waitlist</button>
+      </form>
+      <p style="font-size: 0.85rem; color: var(--muted); margin-top: 1rem;">No spam. Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div>
+        <strong style="color: white; font-family: Georgia, serif; font-size: 1.2rem;">Nava Bloom</strong>
+        <p style="margin: 0.5rem 0 0;">Herbal support for hormonal balance.</p>
+      </div>
+      <div class="disclaimer">
+        <p><strong>Medical disclaimer:</strong> If you are pregnant, nursing, taking medication, or have a medical condition, consult your healthcare provider before use.</p>
+        <p><strong>FDA disclaimer:</strong> These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</p>
+        <p style="margin-top: 1rem;">&copy; 2026 Nava Bloom / Everyday Herbal. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
