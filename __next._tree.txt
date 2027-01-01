@@ -1,3 +1,3 @@
-:HL["/sprig-commerce/_next/static/chunks/40urd70z1f9pd.css","style"]
+:HL["/sprig-commerce/_next/static/chunks/2quq-9dz_tgmt.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"RwwJj-fOzfcRVqYjcQqrk","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"5hCb1Dvz77aSgsulTlzEc","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
