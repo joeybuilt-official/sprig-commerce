@@ -1,0 +1,29 @@
+import type { Metadata } from "next";
+import { CartProvider } from "@/lib/cart";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Nava Bloom | Everyday Herbal for Women's Hormonal Health",
+  description:
+    "Clean, botanical supplements for hormonal balance, daily wellness, and calm.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body className="flex min-h-screen flex-col">
+        <CartProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </CartProvider>
+      </body>
+    </html>
+  );
+}

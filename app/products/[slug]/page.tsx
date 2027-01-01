@@ -1,0 +1,84 @@
+import { notFound } from "next/navigation";
+import { products, formatPrice, perServingPrice, brand } from "@/lib/data";
+import { AddToCartButton } from "@/components/AddToCartButton";
+import Link from "next/link";
+
+export function generateStaticParams() {
+  return products.map((p) => ({ slug: p.slug }));
+}
+
+export default function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = params;
+  const product = products.find((p) => p.slug === slug);
+  if (!product) return notFound();
+
+  return (
+    <div className="mx-auto max-w-6xl px-6 py-12">
+      <Link href="/" className="mb-6 inline-block text-sm text-stone-600 hover:text-stone-900">
+        ← Back to shop
+      </Link>
+
+      <div className="grid gap-12 lg:grid-cols-2">
+        <div className="aspect-square rounded-2xl bg-stone-100 flex items-center justify-center">
+          <span className="font-heading text-8xl text-stone-300">{product.customerName[0]}</span>
+        </div>
+
+        <div>
+          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-stone-500">
+            {product.category}
+          </p>
+          <h1 className="mb-4 font-heading text-4xl font-medium text-stone-900">
+            {product.customerName}
+          </h1>
+          <p className="mb-6 text-stone-700">{product.description}</p>
+
+          <div className="mb-6 flex items-baseline gap-4">
+            <span className="text-3xl font-semibold text-stone-900">{formatPrice(product.retailPrice)}</span>
+            <span className="text-sm text-stone-500">
+              {perServingPrice(product.retailPrice, product.servingsPerContainer)} per serving
+            </span>
+          </div>
+
+          <div className="mb-6 rounded-lg p-4" style={{ backgroundColor: "#F3E9DC" }}>
+            <p className="text-sm font-medium text-stone-900">
+              Subscribe & Save 15%
+            </p>
+            <p className="text-sm text-stone-700">
+              {formatPrice(product.subscriptionPrice)} every 90 days. Pause, skip, or cancel anytime.
+            </p>
+          </div>
+
+          <div className="mb-8">
+            <h2 className="mb-2 font-heading text-lg font-medium text-stone-900">Details</h2>
+            <ul className="space-y-1 text-sm text-stone-700">
+              <li><strong>Serving size:</strong> {product.servingSize}</li>
+              <li><strong>Servings per container:</strong> {product.servingsPerContainer}</li>
+              <li><strong>SKU:</strong> {product.sku}</li>
+            </ul>
+          </div>
+
+          {product.ingredients && (
+            <div className="mb-8">
+              <h2 className="mb-2 font-heading text-lg font-medium text-stone-900">Key Ingredients</h2>
+              <div className="flex flex-wrap gap-2">
+                {product.ingredients.map((ing) => (
+                  <span key={ing} className="rounded-full border border-stone-200 bg-white px-3 py-1 text-xs text-stone-700">
+                    {ing}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <AddToCartButton product={product} />
+
+          <div className="mt-6 rounded-lg border border-stone-200 p-4">
+            <p className="mb-2 text-xs font-medium text-stone-500 uppercase tracking-wide">Important</p>
+            <p className="mb-2 text-xs text-stone-600">{brand.pregnancyWarning}</p>
+            <p className="text-xs text-stone-500">{brand.dsheaDisclaimer}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
