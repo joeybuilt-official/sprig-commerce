@@ -78,6 +78,20 @@ web_modules/
 .next
 out
 
+# GitHub Pages static export artifacts (do not commit)
+docs/_next/
+docs/index.html
+docs/index.txt
+docs/404.html
+docs/cart.html
+docs/cart.txt
+docs/_not-found.html
+docs/_not-found.txt
+docs/_not-found/
+docs/products/
+docs/images/
+docs/__next.*.txt
+
 # Nuxt.js build / generate output
 .nuxt
 dist
