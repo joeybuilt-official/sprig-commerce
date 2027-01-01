@@ -1,8 +1,15 @@
 -- Sprig Commerce — provider configuration (organization-level).
 -- Per-org keys now; per-shop override can be added later with shop_id + fallback logic.
 
-CREATE TYPE IF NOT EXISTS provider_type AS ENUM ('stripe', 'resend', 'easypost', 'smtp');
-CREATE TYPE IF NOT EXISTS provider_environment AS ENUM ('test', 'live');
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'provider_type') THEN
+    CREATE TYPE provider_type AS ENUM ('stripe', 'resend', 'easypost', 'smtp');
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'provider_environment') THEN
+    CREATE TYPE provider_environment AS ENUM ('test', 'live');
+  END IF;
+END $$;
 
 CREATE TABLE IF NOT EXISTS public.organization_provider_configs (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

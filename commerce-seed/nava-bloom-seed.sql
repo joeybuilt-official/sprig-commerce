@@ -40,9 +40,9 @@ INSERT INTO public.suppliers (
   '33333333-3333-3333-3333-333333333333',
   '11111111-1111-1111-1111-111111111111',
   'grandmas-herbs',
-  'Grandma\'s Herbs',
+  'Grandma''s Herbs',
   'orders@grandmasherbs.com',
-  'Hi Grandma\'s Herbs team, please ship order #{{order_number}} for Nava Bloom to: {{shipping_address}}. Items: {{#each items}} {{supplier_name}} (ID: {{supplier_sku}}) x{{quantity}} {{/each}}. Please confirm receipt and provide tracking when shipped.'
+  'Hi Grandma''s Herbs team, please ship order #{{order_number}} for Nava Bloom to: {{shipping_address}}. Items: {{#each items}} {{supplier_name}} (ID: {{supplier_sku}}) x{{quantity}} {{/each}}. Please confirm receipt and provide tracking when shipped.'
 );
 
 -- Products
@@ -87,8 +87,8 @@ INSERT INTO public.products (
   'active',
   'Feminine Vitality',
   'Botanical support for feminine energy, vitality, and overall wellness.',
-  'Women\'s Wellness',
-  ARRAY['vitality', 'energy', 'women\'s health'],
+  'Women''s Wellness',
+  ARRAY['vitality', 'energy', 'women''s health'],
   ARRAY['/images/feminine-vitality.png'],
   '2 capsules',
   30,
@@ -103,7 +103,7 @@ INSERT INTO public.products (
   'Radiant Woman',
   'Daily herbal nourishment for energy, healthy appearance, and overall well-being.',
   'Daily Wellness',
-  ARRAY['daily wellness', 'energy', 'women\'s wellness'],
+  ARRAY['daily wellness', 'energy', 'women''s wellness'],
   ARRAY['/images/radiant-woman.png'],
   '2 capsules',
   30,
@@ -297,7 +297,7 @@ INSERT INTO public.email_templates (
   '22222222-2222-2222-2222-222222222222',
   'supplier_order',
   'Nava Bloom wholesale order #{{order_number}}',
-  '<p>Hi Grandma\'s Herbs team,</p><p>Please ship order #{{order_number}} for Nava Bloom to:</p><p>{{shipping_address}}</p><ul>{{#each items}}<li>{{supplier_name}} (ID: {{supplier_sku}}) x{{quantity}}</li>{{/each}}</ul><p>Please confirm receipt and provide tracking when shipped.</p>',
+  '<p>Hi Grandma''s Herbs team,</p><p>Please ship order #{{order_number}} for Nava Bloom to:</p><p>{{shipping_address}}</p><ul>{{#each items}}<li>{{supplier_name}} (ID: {{supplier_sku}}) x{{quantity}}</li>{{/each}}</ul><p>Please confirm receipt and provide tracking when shipped.</p>',
   'Please ship order #{{order_number}} for Nava Bloom to: {{shipping_address}}. Items: {{#each items}} {{supplier_name}} (ID: {{supplier_sku}}) x{{quantity}} {{/each}}. Please confirm receipt and provide tracking.',
   'Nava Bloom',
   'hello@navabloom.com',

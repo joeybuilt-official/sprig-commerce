@@ -289,8 +289,8 @@ BEGIN
       AND tablename IN ('organizations', 'shops', 'suppliers', 'products', 'supplier_products', 'product_variants', 'customers', 'customer_addresses', 'orders', 'subscription_plans', 'subscriptions', 'email_templates')
   LOOP
     EXECUTE format(
-      'CREATE TRIGGER IF NOT EXISTS trg_%I_updated_at BEFORE UPDATE ON public.%I FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();',
-      tbl, tbl
+      'DROP TRIGGER IF EXISTS trg_%I_updated_at ON public.%I; CREATE TRIGGER trg_%I_updated_at BEFORE UPDATE ON public.%I FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();',
+      tbl, tbl, tbl, tbl
     );
   END LOOP;
 END;
