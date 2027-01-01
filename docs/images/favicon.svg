@@ -1,0 +1,19 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="256" height="256" fill="#E5E5E5"/>
+<g id="Generated icon" clip-path="url(#clip0_0_1)">
+<g id="background">
+<path id="Vector" d="M256 0H0V256H256V0Z" fill="#F6F1E6"/>
+</g>
+<g id="sprout">
+<path id="Vector_2" d="M128 200V96" stroke-width="16" stroke-linecap="round" stroke="#789579"/>
+<path id="Vector_3" d="M128 160C80.0004 164 56.0004 136 60.0004 100C100 96 128 120 128 160Z" fill="#789579"/>
+<path id="Vector_4" d="M128 140C128 100 156 80 196 88C196 124 168 144 128 140Z" fill="#789579"/>
+<path id="Vector_5" d="M128.001 104C92.0012 92 100.001 60 128.001 44C156.001 60 164.001 92 128.001 104Z" fill="#789579"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_1">
+<rect width="64" height="64" fill="white" transform="scale(4)"/>
+</clipPath>
+</defs>
+</svg>

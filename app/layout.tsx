@@ -8,6 +8,12 @@ export const metadata: Metadata = {
   title: "Nava Bloom | Everyday Herbal for Women's Hormonal Health",
   description:
     "Clean, botanical supplements for hormonal balance, daily wellness, and calm.",
+  icons: {
+    icon: "/sprig-commerce/images/favicon.svg",
+  },
+  openGraph: {
+    images: ["/sprig-commerce/images/og-image.png"],
+  },
 };
 
 export default function RootLayout({

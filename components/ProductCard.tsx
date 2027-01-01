@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Product, formatPrice, perServingPrice } from "@/lib/data";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -8,10 +7,12 @@ export function ProductCard({ product }: { product: Product }) {
       href={`/products/${product.slug}`}
       className="group block overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:shadow-lg"
     >
-      <div className="aspect-square bg-stone-100 relative">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="font-heading text-4xl text-stone-300">{product.customerName[0]}</span>
-        </div>
+      <div className="aspect-square bg-stone-100 relative overflow-hidden">
+        <img
+          src={`/sprig-commerce/images/${product.slug === 'calm-and-clear' ? 'calm-clear' : product.slug}.png`}
+          alt={product.customerName}
+          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+        />
       </div>
       <div className="p-5">
         <p className="mb-1 text-xs font-medium uppercase tracking-wide text-stone-500">

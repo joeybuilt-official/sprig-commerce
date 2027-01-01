@@ -4,8 +4,15 @@ import { brand, products } from "@/lib/data";
 export default function HomePage() {
   return (
     <div className="min-h-screen">
-      <section className="py-20" style={{ backgroundColor: "#F3E9DC" }}>
-        <div className="mx-auto max-w-4xl px-6 text-center">
+      <section className="relative overflow-hidden" style={{ backgroundColor: "#F3E9DC" }}>
+        <div className="absolute inset-0 opacity-30">
+          <img
+            src="/sprig-commerce/images/hero.png"
+            alt="Nava Bloom botanicals"
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <div className="relative mx-auto max-w-4xl px-6 py-24 text-center md:py-32">
           <span className="mb-4 inline-block rounded-full px-3 py-1 text-xs font-medium uppercase tracking-wider text-white"
             style={{ backgroundColor: "#4A6741" }}>
             Everyday Herbal
