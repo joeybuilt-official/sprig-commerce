@@ -5,7 +5,7 @@ const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://navabloom.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await getProducts();
-  const staticRoutes = ["", "/about", "/faq", "/contact", "/shipping-returns", "/cart"];
+  const staticRoutes = ["", "/about", "/faq", "/contact", "/shipping-returns", "/cart", "/quiz"];
 
   return [
     ...staticRoutes.map((route) => ({

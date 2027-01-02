@@ -22,21 +22,18 @@ export default async function HomePage() {
             />
           </picture>
         </div>
-        <div className="relative mx-auto max-w-4xl px-6 py-24 text-center md:py-32">
+        <div className="relative mx-auto max-w-4xl px-6 py-16 text-center md:py-20">
           <span className="mb-4 inline-block rounded-full px-3 py-1 text-xs font-medium uppercase tracking-wider text-white"
             style={{ backgroundColor: "#4A6741" }}>
-            Everyday Herbal
+            Nava Bloom
           </span>
-          <h1 className="mb-6 font-heading text-5xl font-medium leading-tight text-stone-900 md:text-6xl">
-            {brand.name}
+          <h1 className="mb-5 font-heading text-4xl font-medium leading-tight text-stone-900 md:text-6xl">
+            Herbal support for the transition years.
           </h1>
-          <p className="mx-auto mb-6 max-w-2xl text-lg text-stone-700">
-            Natural support for hormonal balance through every season.
+          <p className="mx-auto mb-8 max-w-2xl text-lg text-stone-700">
+            Traditional whole-herb formulas for perimenopause, cycle changes, stress, and daily wellness.
           </p>
-          <p className="mx-auto mb-10 max-w-xl text-sm text-stone-600">
-            Traditional whole-herb formulas for women navigating perimenopause, cycle changes, stress, and daily wellness.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
             <a
               href="#products"
               className="inline-block rounded-lg px-8 py-3 font-medium text-white transition hover:opacity-90"
@@ -44,12 +41,18 @@ export default async function HomePage() {
             >
               Shop the Collection
             </a>
-            <Link
-              href="/about"
-              className="inline-block rounded-lg border border-stone-300 px-8 py-3 font-medium text-stone-800 transition hover:bg-white"
-            >
-              Our story
+            <Link href="/quiz" className="text-sm font-medium underline" style={{ color: "#4A6741" }}>
+              Take the 60-second quiz
             </Link>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-stone-600">
+            <span>Made in USA</span>
+            <span aria-hidden="true">·</span>
+            <span>GMP-certified facility</span>
+            <span aria-hidden="true">·</span>
+            <span>Whole herbs, no fillers</span>
+            <span aria-hidden="true">·</span>
+            <span>30-day supply</span>
           </div>
         </div>
       </section>
@@ -59,7 +62,7 @@ export default async function HomePage() {
           {[
             ["Clean botanicals", "Formulas built around time-honored herbs, without unnecessary fillers."],
             ["Women-first", "Chosen for the hormonal lifecycle moments women actually navigate."],
-            ["Transparent pricing", "Clear retail prices and per-serving costs. No hidden subscriptions."],
+            ["Clear pricing", "Straight retail prices and subscription savings. No hidden fees."],
           ].map(([title, text]) => (
             <div key={title}>
               <p className="mb-1 font-heading text-lg font-medium text-stone-900">{title}</p>
@@ -80,6 +83,20 @@ export default async function HomePage() {
           {products.map((p) => (
             <ProductCard key={p.slug} product={p} />
           ))}
+        </div>
+
+        <div className="mt-12 rounded-2xl border border-stone-200 bg-white p-6 text-center">
+          <h3 className="mb-2 font-heading text-xl font-medium text-stone-900">Not sure where to start?</h3>
+          <p className="mx-auto mb-4 max-w-xl text-sm text-stone-600">
+            Answer three quick questions and we’ll point you to the formula that fits your season.
+          </p>
+          <Link
+            href="/quiz"
+            className="inline-block rounded-lg px-6 py-3 text-sm font-medium text-white"
+            style={{ backgroundColor: "#4A6741" }}
+          >
+            Find Your Formula
+          </Link>
         </div>
       </section>
 

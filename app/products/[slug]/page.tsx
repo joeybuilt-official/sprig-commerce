@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import { getProduct, getProducts, formatPrice, brand } from "@/lib/data";
 import { getProductDetail } from "@/lib/product-details";
-import { AddToCartButton } from "@/components/AddToCartButton";
+import { PurchaseOptions } from "@/components/PurchaseOptions";
+import { StickyAddToCart } from "@/components/StickyAddToCart";
+import { ReviewsSection } from "@/components/ReviewsSection";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
@@ -41,7 +43,7 @@ export default async function ProductPage({
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-12">
+    <div className="mx-auto max-w-6xl px-6 py-12 pb-28 md:pb-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
@@ -107,7 +109,7 @@ export default async function ProductPage({
             </p>
           </div>
 
-          <AddToCartButton product={product} />
+          <PurchaseOptions product={product} />
 
           {detail && (
             <>
@@ -224,6 +226,10 @@ export default async function ProductPage({
           </Link>
         </section>
       )}
+
+      <ReviewsSection productSlug={product.slug} productName={product.customerName} />
+
+      <StickyAddToCart product={product} subscription={false} />
     </div>
   );
 }

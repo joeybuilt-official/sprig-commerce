@@ -33,7 +33,7 @@ export default function CartPage() {
       <div className="space-y-6">
         {items.map((item) => (
           <div
-            key={item.slug}
+            key={item.id}
             className="flex items-center justify-between rounded-xl border border-stone-200 bg-white p-6"
           >
             <div className="flex-1">
@@ -43,13 +43,15 @@ export default function CartPage() {
               >
                 {item.name}
               </Link>
-              <p className="text-sm text-stone-500">SKU: {item.sku}</p>
+              <p className="text-sm text-stone-500">
+                SKU: {item.sku}{item.subscription ? " · Subscription" : ""}
+              </p>
             </div>
 
             <div className="flex items-center gap-4">
               <div className="flex items-center rounded-lg border border-stone-200">
                 <button
-                  onClick={() => updateQuantity(item.slug, item.quantity - 1)}
+                  onClick={() => updateQuantity(item.id, item.quantity - 1)}
                   className="px-3 py-2 text-stone-600 hover:bg-stone-50"
                   aria-label="Decrease quantity"
                 >
@@ -57,7 +59,7 @@ export default function CartPage() {
                 </button>
                 <span className="min-w-[2rem] text-center text-sm">{item.quantity}</span>
                 <button
-                  onClick={() => updateQuantity(item.slug, item.quantity + 1)}
+                  onClick={() => updateQuantity(item.id, item.quantity + 1)}
                   className="px-3 py-2 text-stone-600 hover:bg-stone-50"
                   aria-label="Increase quantity"
                 >
@@ -70,7 +72,7 @@ export default function CartPage() {
               </div>
 
               <button
-                onClick={() => removeItem(item.slug)}
+                onClick={() => removeItem(item.id)}
                 className="text-sm text-stone-500 hover:text-red-600"
               >
                 Remove

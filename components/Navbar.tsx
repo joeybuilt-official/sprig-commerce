@@ -23,6 +23,9 @@ export function Navbar() {
           <Link href="/#products" className="text-sm font-medium text-stone-700 hover:text-stone-900">
             Shop
           </Link>
+          <Link href="/quiz" className="hidden text-sm font-medium text-stone-700 hover:text-stone-900 sm:inline">
+            Quiz
+          </Link>
           <Link href="/about" className="hidden text-sm font-medium text-stone-700 hover:text-stone-900 sm:inline">
             About
           </Link>
