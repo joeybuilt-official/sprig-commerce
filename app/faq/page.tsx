@@ -42,8 +42,24 @@ const sections = [
 ];
 
 export default function FAQPage() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: sections.flatMap((section) =>
+      section.items.map(([q, a]) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      }))
+    ),
+  };
+
   return (
     <div className="mx-auto max-w-3xl px-6 py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <p className="mb-3 text-xs font-medium uppercase tracking-wide text-stone-500">Support</p>
       <h1 className="mb-8 font-heading text-4xl font-medium text-stone-900">Frequently asked questions</h1>
 

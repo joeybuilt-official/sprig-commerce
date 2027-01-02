@@ -11,11 +11,16 @@ export default async function HomePage() {
     <div className="min-h-screen">
       <section className="relative overflow-hidden" style={{ backgroundColor: "#F3E9DC" }}>
         <div className="absolute inset-0 opacity-30">
-          <img
-            src="/images/hero.png"
-            alt="Nava Bloom botanicals"
-            className="h-full w-full object-cover"
-          />
+          <picture>
+            <source srcSet="/images/hero.webp" type="image/webp" />
+            <img
+              src="/images/hero.png"
+              alt="Nava Bloom botanicals"
+              width={1600}
+              height={900}
+              className="h-full w-full object-cover"
+            />
+          </picture>
         </div>
         <div className="relative mx-auto max-w-4xl px-6 py-24 text-center md:py-32">
           <span className="mb-4 inline-block rounded-full px-3 py-1 text-xs font-medium uppercase tracking-wider text-white"

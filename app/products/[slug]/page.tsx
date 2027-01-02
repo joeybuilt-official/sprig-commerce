@@ -19,19 +19,48 @@ export default async function ProductPage({
   const product = await getProduct(slug);
   if (!product) return notFound();
 
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.customerName,
+    description: product.description,
+    sku: product.sku,
+    brand: { "@type": "Brand", name: brand.name },
+    image: `https://navabloom.com/images/${product.slug === "calm-and-clear" ? "calm-clear" : product.slug}.png`,
+    offers: {
+      "@type": "Offer",
+      price: (product.retailPrice / 100).toFixed(2),
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: `https://navabloom.com/products/${product.slug}`,
+    },
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-6 py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
       <Link href="/" className="mb-6 inline-block text-sm text-stone-600 hover:text-stone-900">
         ← Back to shop
       </Link>
 
       <div className="grid gap-12 lg:grid-cols-2">
         <div className="aspect-square overflow-hidden rounded-2xl bg-stone-100">
-          <img
-            src={`/images/${product.slug === 'calm-and-clear' ? 'calm-clear' : product.slug}.png`}
-            alt={product.customerName}
-            className="h-full w-full object-cover"
-          />
+          <picture>
+            <source
+              srcSet={`/images/${product.slug === "calm-and-clear" ? "calm-clear" : product.slug}.webp`}
+              type="image/webp"
+            />
+            <img
+              src={`/images/${product.slug === "calm-and-clear" ? "calm-clear" : product.slug}.png`}
+              alt={product.customerName}
+              width={800}
+              height={800}
+              className="h-full w-full object-cover"
+            />
+          </picture>
         </div>
 
         <div>
