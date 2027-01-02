@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Product, formatPrice, perServingPrice } from "@/lib/data";
+import { Product, formatPrice } from "@/lib/data";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
@@ -35,9 +35,7 @@ export function ProductCard({ product }: { product: Product }) {
         </p>
         <div className="flex items-baseline justify-between">
           <span className="font-semibold text-stone-900">{formatPrice(product.retailPrice)}</span>
-          <span className="text-xs text-stone-500">
-            {perServingPrice(product.retailPrice, product.servingsPerContainer)} / serving
-          </span>
+          <span className="text-xs text-stone-500">{product.servingsPerContainer} servings</span>
         </div>
       </div>
     </Link>
