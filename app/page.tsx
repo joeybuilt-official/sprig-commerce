@@ -135,7 +135,7 @@ export default async function HomePage() {
               ["Are these products safe?", "Our formulas are made with traditional whole herbs in a GMP-certified facility. If you are pregnant, nursing, taking medication, or have a medical condition, consult your healthcare provider before use."],
               ["How long until I feel a difference?", "Herbal support is gradual. Most women give it 30 days of consistent use. Individual experiences vary."],
               ["Can I take more than one formula?", "Yes. Many customers pair Harmony with Calm & Clear, or Daily Balance with Radiant Woman. Start one at a time and see how you feel."],
-              ["Do you offer subscriptions?", "Yes — subscribe and save 15% with delivery every 90 days. Pause, skip, or cancel anytime."],
+              ["Do you offer subscriptions?", "Yes — subscribe and save 15% with delivery every 30 days, timed to when you run out. Pause, skip, or cancel anytime."],
             ].map(([q, a]) => (
               <div key={q}>
                 <h3 className="mb-1 font-heading text-base font-medium text-stone-900">{q}</h3>

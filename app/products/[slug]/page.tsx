@@ -103,7 +103,7 @@ export default async function ProductPage({
           <div className="mb-6 rounded-lg p-4" style={{ backgroundColor: "#F3E9DC" }}>
             <p className="text-sm font-medium text-stone-900">Subscribe &amp; Save 15%</p>
             <p className="text-sm text-stone-700">
-              {formatPrice(product.subscriptionPrice)} every 90 days. Pause, skip, or cancel anytime.
+              {formatPrice(product.subscriptionPrice)} every {product.servingsPerContainer} days — delivered when you run out. Pause, skip, or cancel anytime.
             </p>
           </div>
 

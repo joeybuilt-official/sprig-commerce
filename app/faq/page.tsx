@@ -28,7 +28,7 @@ const sections = [
   {
     title: "Subscriptions",
     items: [
-      ["How does subscribe & save work?", "Choose the subscription option on any product. Save 15%, delivered every 90 days. Pause, skip, or cancel anytime."],
+      ["How does subscribe & save work?", "Choose the subscription option on any product. Save 15%, delivered every 30 days — timed to when you run out. Pause, skip, or cancel anytime."],
       ["Can I change my delivery date?", "Yes — from your account page or by emailing us."],
       ["Can I cancel anytime?", "Yes. No fees, no friction."],
     ],

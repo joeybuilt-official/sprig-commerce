@@ -197,7 +197,7 @@ CREATE TABLE IF NOT EXISTS public.order_items (
 CREATE TABLE IF NOT EXISTS public.subscription_plans (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   variant_id UUID NOT NULL REFERENCES public.product_variants(id) ON DELETE CASCADE,
-  interval_days INTEGER DEFAULT 90 NOT NULL,
+  interval_days INTEGER DEFAULT 30 NOT NULL,
   discount_percent INTEGER DEFAULT 15 NOT NULL,
   is_default BOOLEAN DEFAULT false,
   stripe_price_id TEXT,
