@@ -16,10 +16,10 @@ export const productDetails: Record<string, ProductDetail> = {
       "Women who want traditional botanical support through the transition, without prescription hormones.",
     ],
     supports: [
-      "Hormonal comfort during the menopause and perimenopause transition.*",
-      "A steady sense of balance through changing cycles.*",
-      "Mood and daily well-being during hormonal shifts.*",
-      "Restful sleep and daytime comfort.*",
+      "A daily herbal ritual for perimenopause and menopause.",
+      "For the days when your cycle, sleep, or mood feel less predictable.",
+      "A traditional botanical approach — not a prescription.",
+      "Two capsules a day. One bottle lasts 30 days.",
     ],
     ingredientNotes: [
       { name: "Black Cohosh", note: "A traditional herb long used to support menopausal comfort." },
@@ -47,10 +47,10 @@ export const productDetails: Record<string, ProductDetail> = {
       "Women building a simple daily herbal ritual.",
     ],
     supports: [
-      "Daily hormonal equilibrium and cycle comfort.*",
-      "Mood steadiness through the month.*",
-      "Energy and daily vitality.*",
-      "A gentle, consistent hormonal baseline.*",
+      "A simple daily baseline for cycle and mood.",
+      "For women who want one formula they can take every day.",
+      "A gentle routine, not a quick fix.",
+      "Two capsules a day. One bottle lasts 30 days.",
     ],
     ingredientNotes: [
       { name: "Maca Root", note: "A traditional adaptogenic root used to support energy and hormonal balance." },
@@ -78,10 +78,10 @@ export const productDetails: Record<string, ProductDetail> = {
       "Women building a broader women's wellness routine.",
     ],
     supports: [
-      "Feminine energy and vitality.*",
-      "A balanced mood and sense of well-being.*",
-      "Overall women's wellness.*",
-      "Daily vitality through hormonal seasons.*",
+      "For the days you want to feel more like yourself.",
+      "A traditional women's tonic for energy and vitality.",
+      "For women building a broader wellness routine.",
+      "Two capsules a day. One bottle lasts 30 days.",
     ],
     ingredientNotes: [
       { name: "Shatavari", note: "An Ayurvedic women's tonic traditionally used to support vitality." },
@@ -109,10 +109,10 @@ export const productDetails: Record<string, ProductDetail> = {
       "Women looking for plant-based daily support without a dozen bottles.",
     ],
     supports: [
-      "Daily energy and vitality.*",
-      "Healthy skin, hair, and nails as part of overall wellness.*",
-      "Antioxidant support from traditional botanicals.*",
-      "A daily whole-body wellness baseline.*",
+      "A daily herbal foundation for energy and healthy appearance.",
+      "For women who want one simple daily formula.",
+      "Plant-based daily support, without a cabinet full of bottles.",
+      "Two capsules a day. One bottle lasts 30 days.",
     ],
     ingredientNotes: [
       { name: "Nettle Leaf", note: "A traditional nutritive herb used to support daily wellness." },
@@ -140,10 +140,10 @@ export const productDetails: Record<string, ProductDetail> = {
       "Women who want traditional calm support without next-day grogginess.",
     ],
     supports: [
-      "A calm, balanced mood.*",
-      "Relaxation and a sense of steadiness.*",
-      "Restful sleep as part of a wind-down routine.*",
-      "Daily stress support.*",
+      "A softer landing at the end of a busy day.",
+      "For the days when your nervous system needs a break.",
+      "A traditional calming blend for mood and wind-down.",
+      "Two capsules a day. One bottle lasts 30 days.",
     ],
     ingredientNotes: [
       { name: "Passionflower", note: "A traditional calming herb used to support relaxation." },

@@ -124,7 +124,7 @@ export default async function ProductPage({
               </div>
 
               <div className="mb-8 rounded-xl border border-stone-200 bg-white p-5">
-                <h2 className="mb-3 font-heading text-xl font-medium text-stone-900">What it supports</h2>
+                <h2 className="mb-3 font-heading text-xl font-medium text-stone-900">What it's for</h2>
                 <ul className="space-y-2 text-sm leading-relaxed text-stone-700">
                   {detail.supports.map((item) => (
                     <li key={item} className="flex gap-2">
