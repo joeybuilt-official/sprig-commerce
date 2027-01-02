@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Product, formatPrice, perServingPrice } from "@/lib/data";
+import { Product, formatPrice } from "@/lib/data";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
@@ -8,11 +8,20 @@ export function ProductCard({ product }: { product: Product }) {
       className="group block overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:shadow-lg"
     >
       <div className="aspect-square bg-stone-100 relative overflow-hidden">
-        <img
-          src={`/images/${product.slug === 'calm-and-clear' ? 'calm-clear' : product.slug}.png`}
-          alt={product.customerName}
-          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-        />
+        <picture>
+          <source
+            srcSet={`/images/${product.slug === "calm-and-clear" ? "calm-clear" : product.slug}.webp`}
+            type="image/webp"
+          />
+          <img
+            src={`/images/${product.slug === "calm-and-clear" ? "calm-clear" : product.slug}.png`}
+            alt={product.customerName}
+            width={800}
+            height={800}
+            loading="lazy"
+            className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+          />
+        </picture>
       </div>
       <div className="p-5">
         <p className="mb-1 text-xs font-medium uppercase tracking-wide text-stone-500">
@@ -26,9 +35,7 @@ export function ProductCard({ product }: { product: Product }) {
         </p>
         <div className="flex items-baseline justify-between">
           <span className="font-semibold text-stone-900">{formatPrice(product.retailPrice)}</span>
-          <span className="text-xs text-stone-500">
-            {perServingPrice(product.retailPrice, product.servingsPerContainer)} / serving
-          </span>
+          <span className="text-xs text-stone-500">{product.servingsPerContainer} servings</span>
         </div>
       </div>
     </Link>

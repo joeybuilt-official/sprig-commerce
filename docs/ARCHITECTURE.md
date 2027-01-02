@@ -203,7 +203,7 @@ For Nava Bloom (Dustin's org):
 ### `subscription_plans`
 - `id` uuid pk
 - `variant_id` uuid → product_variants
-- `interval_days` integer (default 90)
+- `interval_days` integer (default 30)
 - `discount_percent` integer (default 15)
 - `is_default` boolean
 - `stripe_price_id` text nullable

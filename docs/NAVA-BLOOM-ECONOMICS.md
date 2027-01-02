@@ -39,10 +39,10 @@ For profitability on first order:
 - Blended CAC should stay **under $25–35**
 - If subscription mix is high, CAC can stretch to **$40–55** because subscription LTV is higher
 
-For a 90-day subscription recovery:
+For a 30-day subscription recovery:
 - Harmony subscription contribution: $23.80 − $10.00 − $0.69 = $13.11
 - Average subscription contribution: ~$10.50
-- Target: recover CAC within 2–4 subscription cycles (6–12 months)
+- Target: recover CAC within 2–4 subscription cycles (2–4 months)
 
 ---
 
@@ -68,9 +68,9 @@ For a 90-day subscription recovery:
 | Radiant Woman | $24.65 | $13.77 | $0.71 | **$10.17** |
 | Calm & Clear | $21.25 | $10.96 | $0.62 | **$9.67** |
 
-**90-day default interval:** Customer billed every 3 months.
-- Annual subscription revenue per subscriber: ~4 × $23.80 = $95.20
-- Annual contribution per subscriber: ~4 × $11.50 = $46.00
+**30-day default interval:** Customer billed monthly, timed to when they run out. Each bottle is 30 servings at 2 capsules daily.
+- Annual subscription revenue per subscriber: ~12 × $23.80 = $285.60
+- Annual contribution per subscriber: ~12 × $11.50 = $138.00
 
 ---
 

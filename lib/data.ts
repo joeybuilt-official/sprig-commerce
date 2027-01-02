@@ -197,8 +197,3 @@ export async function getProduct(slug: string): Promise<Product | null> {
 export function formatPrice(cents: number): string {
   return `$${(cents / 100).toFixed(2)}`;
 }
-
-export function perServingPrice(cents: number, servings: number): string {
-  if (!servings) return formatPrice(cents);
-  return `$${(cents / servings / 100).toFixed(2)}`;
-}

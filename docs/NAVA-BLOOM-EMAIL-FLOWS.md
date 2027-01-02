@@ -176,7 +176,7 @@ Bundle offer: Add Calm & Clear to your next order and save 10% with code PAIR10.
 ```
 Hi {{customer_name}},
 
-A single bottle is a great start. A subscription keeps the support consistent — and saves you 15% every 90 days.
+A single bottle is a great start. A subscription keeps the support consistent — and saves you 15% every 30 days.
 
 Pause, skip, or cancel anytime.
 
@@ -187,24 +187,24 @@ Set up your subscription: {{subscription_url}}
 
 ## 4. Replenishment reminders
 
-### Email 1 — 75 days after order
+### Email 1 — 25 days after order
 **Subject:** Running low?
 
 ```
 Hi {{customer_name}},
 
-It’s been about 10 weeks since your last Nava Bloom order. If you’ve been taking your formula daily, you may be running low.
+It’s been about 3.5 weeks since your last Nava Bloom order. If you’ve been taking your formula daily, you may be running low.
 
 Reorder now: {{reorder_url}}
 ```
 
-### Email 2 — 80 days after order
+### Email 2 — 28 days after order
 **Subject:** Don’t miss a dose
 
 ```
 Hi {{customer_name}},
 
-A subscription makes it easy — 15% off, delivered every 90 days, with the freedom to pause or skip.
+A subscription makes it easy — 15% off, delivered every 30 days, with the freedom to pause or skip.
 
 Subscribe: {{subscription_url}}
 ```
